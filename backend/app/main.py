@@ -15,6 +15,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 import logging
+import os
 
 import numpy as np
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
@@ -33,14 +34,37 @@ from .core.channel import CHANNELS, apply_channel, noise_variance
 from .core.metrics import measure_ber, sweep_ber, theoretical_ber
 from .core.modulation import (ACTIVE_SCHEMES, BITS_PER_SYMBOL, constellation,
                               demodulate, modulate, random_bits)
-from .db import repository
+from .db import repository, users as users_repo
 from .db.database import init_db
 from .ml import service as ml_service
+from .security import hash_password, password_problems
+
+
+def _bootstrap_admin_from_env() -> None:
+    """Create or promote an admin account at startup when configured via env vars."""
+    email = os.environ.get("MODULAB_ADMIN_EMAIL", "").strip()
+    password = os.environ.get("MODULAB_ADMIN_PASSWORD", "")
+    name = os.environ.get("MODULAB_ADMIN_NAME", "Administrator").strip() or "Administrator"
+    if not email or not password:
+        return
+    problems = password_problems(password, email, name)
+    if problems:
+        logging.getLogger("modulab").warning("Skipping MODULAB_ADMIN_* bootstrap: %s", " ".join(problems))
+        return
+    existing = users_repo.get_by_email(email)
+    if existing is None:
+        user = users_repo.create_user(email, name, hash_password(password), role="admin")
+        users_repo.audit("admin_bootstrapped_from_env", target=user, detail="created from environment")
+    elif existing["role"] != "admin":
+        users_repo.set_role(existing["id"], "admin")
+        users_repo.audit("role_changed_via_env", target=existing, detail=f"{existing['role']} -> admin")
+
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     settings()  # fail fast on bad production configuration
     init_db()
+    _bootstrap_admin_from_env()
     yield
 
 
