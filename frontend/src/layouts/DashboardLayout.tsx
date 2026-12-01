@@ -24,7 +24,6 @@ const SIDEBAR: Record<Role, { to: string; label: string; end?: boolean }[]> = {
   ],
   admin: [
     { to: '/dashboard/admin', label: 'Admin Control Panel', end: true },
-    { to: '/dashboard/instructor', label: 'Instructor Cohort Analytics' },
     { to: '/dashboard/student', label: 'Student Panel View' },
     { to: '/virtual-lab', label: 'Virtual Lab Stations' },
     { to: '/modulation-lab', label: 'Modulation Lab' },
@@ -77,22 +76,6 @@ export function DashboardLayout() {
                 <UserCheck size={12} /> Student Panel
               </span>
               <span className="text-[9px] opacity-70">portal</span>
-            </NavLink>
-
-            <NavLink
-              to="/dashboard/instructor"
-              className={({ isActive }) =>
-                `flex items-center justify-between px-2.5 py-1.5 rounded transition-colors ${
-                  isActive
-                    ? 'bg-emerald-600 text-white font-bold shadow-xs'
-                    : 'text-ink-700 hover:bg-chassis-200'
-                }`
-              }
-            >
-              <span className="flex items-center gap-1.5">
-                <GraduationCap size={12} /> Instructor Panel
-              </span>
-              <span className="text-[9px] opacity-70">cohort</span>
             </NavLink>
 
             <NavLink

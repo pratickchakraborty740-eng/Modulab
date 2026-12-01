@@ -13,7 +13,6 @@ const page = <T extends Record<string, React.ComponentType<any>>>(loader: () => 
 
 const Home = page(() => import('./pages/Home'), 'Home')
 const HowItWorks = page(() => import('./pages/HowItWorks'), 'HowItWorks')
-const About = page(() => import('./pages/About'), 'About')
 const Login = page(() => import('./pages/Login'), 'Login')
 const Register = page(() => import('./pages/Register'), 'Register')
 const ForgotPassword = page(() => import('./pages/ForgotPassword'), 'ForgotPassword')
@@ -46,7 +45,6 @@ export function AppRoutes() {
           {/* Public */}
           <Route index element={<Home />} />
           <Route path="how-it-works" element={<HowItWorks />} />
-          <Route path="about" element={<About />} />
           <Route element={<AuthLayout />}>
             <Route element={<PublicOnly />}>
               <Route path="login" element={<Login />} />

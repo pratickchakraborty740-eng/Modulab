@@ -52,7 +52,6 @@ describe('route protection', () => {
     installFakeApi()
     const a = renderApp('/'); await heading(/See modulation, noise/); a.unmount()
     const b = renderApp('/how-it-works'); await heading('How ModuLab works'); b.unmount()
-    const c = renderApp('/about'); await heading('About ModuLab')
   })
 
   it('signed-in users are sent away from /login instead of seeing the form', async () => {
@@ -286,7 +285,7 @@ describe('navigation bar', () => {
     installFakeApi({ signedInAs: SAM }); renderApp('/')
     const btn = await screen.findByRole('button', { name: /more/i }); await userEvent.click(btn)
     const menu = screen.getByRole('menu', { name: /more modules/i })
-    for (const label of ['Learn', 'Channel Simulator', 'Constellation Lab', 'BER Analysis', 'AI / ML Lab', 'Dataset Generator', 'Quiz', 'Simulation History', 'Reports', 'About'])
+    for (const label of ['Learn', 'Channel Simulator', 'Constellation Lab', 'BER Analysis', 'AI / ML Lab', 'Dataset Generator', 'Quiz', 'Simulation History', 'Reports'])
       expect(within(menu).getByRole('menuitem', { name: new RegExp(label, 'i') })).toBeInTheDocument()
     await userEvent.keyboard('{Escape}'); expect(screen.queryByRole('menu', { name: /more modules/i })).not.toBeInTheDocument()
   })
@@ -303,7 +302,7 @@ describe('navigation bar', () => {
   it('the footer links to internal pages and the theme control sits in the navbar', async () => {
     installFakeApi(); renderApp('/')
     const footer = (await screen.findAllByRole('contentinfo'))[0]
-    for (const label of ['Home', 'How It Works', 'Modulation Lab', 'Adaptive Modulation', 'Virtual Lab', 'Learn', 'Quiz', 'BER Analysis', 'About', 'Technology Stack'])
+    for (const label of ['Home', 'How It Works', 'Modulation Lab', 'Adaptive Modulation', 'Virtual Lab', 'Learn', 'Quiz', 'BER Analysis'])
       expect(within(footer).getByRole('link', { name: label })).toBeInTheDocument()
     expect(within(document.querySelector('header.sticky') as HTMLElement).getByRole('radiogroup', { name: /colour theme/i })).toBeInTheDocument()
   })

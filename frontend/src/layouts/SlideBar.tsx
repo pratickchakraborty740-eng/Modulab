@@ -194,20 +194,6 @@ export function SlideBar({ open, onClose }: SlideBarProps) {
               </NavLink>
 
               <NavLink
-                to="/dashboard/instructor"
-                className={({ isActive }) =>
-                  `flex items-center gap-2.5 px-3 py-1.5 font-cond text-[13px] font-medium transition-colors ${
-                    isActive
-                      ? 'bg-chassis-200 font-bold text-ink-900 dark:bg-chassis-800'
-                      : 'text-ink-700 hover:bg-chassis-100 hover:text-ink-900 dark:text-ink-300'
-                  }`
-                }
-              >
-                <GraduationCap size={14} className="text-emerald-500" />
-                <span>Instructor Panel</span>
-              </NavLink>
-
-              <NavLink
                 to="/dashboard/admin"
                 className={({ isActive }) =>
                   `flex items-center gap-2.5 px-3 py-1.5 font-cond text-[13px] font-medium transition-colors ${
@@ -275,19 +261,13 @@ export function SlideBar({ open, onClose }: SlideBarProps) {
               >
                 <History size={14} /> Simulation History
               </NavLink>
-              <NavLink
-                to="/about"
-                className="flex items-center gap-2.5 px-3 py-1.5 font-cond text-[13px] text-ink-600 hover:bg-chassis-100"
-              >
-                <Info size={14} /> About ModuLab
-              </NavLink>
             </div>
           </div>
         </div>
 
         {/* Drawer Footer */}
         <div className="border-t border-chassis-300 p-3 text-center font-mono text-[10px] text-ink-400 dark:border-chassis-700">
-          ModuLab · RUET ETE Dept
+          ModuLab · Digital Communication Lab
         </div>
       </aside>
     </div>

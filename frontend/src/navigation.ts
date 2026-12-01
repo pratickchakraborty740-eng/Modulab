@@ -6,12 +6,12 @@ import type { ExperimentPreset } from './experiments/experiments'
 /** Logical page ids used by Learn / Virtual Lab call-to-actions. The URL for each lives in ROUTES. */
 export type PageId =
   | 'home' | 'dashboard' | 'learn' | 'modlab' | 'simulator' | 'constellation' | 'ber' | 'adaptive'
-  | 'virtuallab' | 'ai' | 'dataset' | 'quiz' | 'history' | 'reports' | 'about'
+  | 'virtuallab' | 'ai' | 'dataset' | 'quiz' | 'history' | 'reports'
 
 export const ROUTES: Record<PageId, string> = {
   home: '/', dashboard: '/dashboard', learn: '/learn', modlab: '/modulation-lab', simulator: '/channel-simulator',
   constellation: '/constellation-lab', ber: '/ber-analysis', adaptive: '/adaptive-modulation', virtuallab: '/virtual-lab',
-  ai: '/ai-ml-lab', dataset: '/dataset-generator', quiz: '/quiz', history: '/history', reports: '/reports', about: '/about',
+  ai: '/ai-ml-lab', dataset: '/dataset-generator', quiz: '/quiz', history: '/history', reports: '/reports',
 }
 
 // ---- modulation scheme <-> URL slug ------------------------------------------------------------
@@ -61,5 +61,4 @@ export const MORE_NAV: NavLinkItem[] = [
   { to: '/dataset-generator', label: 'Dataset Generator', auth: true, category: 'engineering' },
   { to: '/learn', label: 'Learn', auth: true, category: 'general' },
   { to: '/history', label: 'Simulation History', auth: true, category: 'general' },
-  { to: '/about', label: 'About', category: 'general' },
 ]
