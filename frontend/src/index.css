@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --chassis-50: 250 249 246; --chassis-100: 242 241 236; --chassis-200: 231 229 222;
+  --chassis-300: 216 213 203; --chassis-400: 194 190 178; --chassis-500: 162 157 142;
+  --ink-900: 21 24 28; --ink-700: 51 56 62; --ink-600: 69 75 82; --ink-500: 86 93 102;
+  --ink-400: 107 115 124; --ink-300: 140 147 156;
+  --mark: 188 70 36; --mark-soft: 226 92 52;
+  --grid: 21 24 28;
+  color-scheme: light;
+}
+:root.dark {
+  --chassis-50: 27 31 36; --chassis-100: 18 21 25; --chassis-200: 36 41 47;
+  --chassis-300: 52 59 67; --chassis-400: 78 87 97; --chassis-500: 110 119 130;
+  --ink-900: 236 239 243; --ink-700: 205 211 218; --ink-600: 185 192 200; --ink-500: 154 162 172;
+  --ink-400: 128 137 147; --ink-300: 98 107 118;
+  --mark: 240 112 72; --mark-soft: 250 134 96;
+  --grid: 255 255 255;
+  color-scheme: dark;
+}
+/* Printed reports are always light, whatever the on-screen theme. */
+@media print {
+  :root, :root.dark {
+    --chassis-50: 250 249 246; --chassis-100: 242 241 236; --chassis-200: 231 229 222;
+    --chassis-300: 216 213 203; --chassis-400: 194 190 178; --chassis-500: 162 157 142;
+    --ink-900: 21 24 28; --ink-700: 51 56 62; --ink-600: 69 75 82; --ink-500: 86 93 102;
+    --ink-400: 107 115 124; --ink-300: 140 147 156; --mark: 188 70 36; --grid: 21 24 28;
+  }
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  @apply bg-chassis-100 text-ink-900 font-sans antialiased;
+}
+
+/* Silkscreen label: the small all-caps text printed on instrument panels */
+.silk {
+  @apply font-mono text-label uppercase tracking-[0.14em] text-ink-400;
+}
+.silk-on-screen {
+  @apply font-mono text-label uppercase tracking-[0.14em] text-screen-500;
+}
+
+/* Numeric readouts always align */
+.readout { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: rgb(var(--chassis-400)); border-radius: 0; border: 3px solid transparent; background-clip: content-box; }
+.on-screen::-webkit-scrollbar-thumb { background: #2A383F; background-clip: content-box; }
+
+:focus-visible { outline: 2px solid rgb(var(--mark)); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}

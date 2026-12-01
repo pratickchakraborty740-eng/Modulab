@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ModuLab — Project Showcase</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 9mm 11mm 9mm 11mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      font-size: 11px;
+      line-height: 1.48;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 100%;
+      height: 279mm;
+      max-height: 279mm;
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .page:last-child {
+      page-break-after: avoid;
+    }
+
+    /* Header & Title Section */
+    .header {
+      border-bottom: 2.5px solid #0f172a;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+    }
+
+    .inst-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 3px;
+    }
+
+    .inst-name {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+    }
+
+    .course-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #c2410c;
+      font-family: monospace;
+    }
+
+    .title-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-left: 5px solid #ea580c;
+      padding: 8px 12px;
+      margin-top: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .project-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    .project-subtitle {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #ea580c;
+      margin-top: 1px;
+    }
+
+    .meta-box {
+      font-size: 9.5px;
+      color: #475569;
+      text-align: right;
+      line-height: 1.4;
+      font-family: monospace;
+    }
+
+    /* Section Headings */
+    h2.section-heading {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0f172a;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding-bottom: 2px;
+      margin-top: 7px;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    h2.section-heading span.num {
+      background: #ea580c;
+      color: #ffffff;
+      font-size: 9.5px;
+      font-family: monospace;
+      padding: 1px 5px;
+      border-radius: 2px;
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 7px;
+    }
+
+    .card {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      padding: 7px 10px;
+      border-radius: 4px;
+    }
+
+    .card-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .card p, .card ul {
+      font-size: 10px;
+      color: #334155;
+      line-height: 1.42;
+    }
+
+    /* Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5px;
+      margin-top: 4px;
+    }
+
+    table.data-table th, table.data-table td {
+      border: 1px solid #cbd5e1;
+      padding: 4px 6px;
+      text-align: left;
+    }
+
+    table.data-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    table.data-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .snr-tag {
+      font-family: monospace;
+      font-weight: 700;
+      color: #c2410c;
+    }
+
+    /* Highlight Banner */
+    .highlight-banner {
+      border: 1.5px dashed #ea580c;
+      background: #fff7ed;
+      padding: 7px 10px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      color: #9a3412;
+      line-height: 1.42;
+      margin-top: 6px;
+    }
+
+    /* Laptop Demo Strip */
+    .laptop-strip {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 4px;
+      padding: 8px 10px;
+      margin-top: 6px;
+    }
+
+    .laptop-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .laptop-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .laptop-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 3px;
+      padding: 5px 7px;
+    }
+
+    .step-tag {
+      color: #fbbf24;
+      font-weight: 700;
+      font-size: 9.5px;
+      font-family: monospace;
+      margin-bottom: 1px;
+    }
+
+    .laptop-card p {
+      color: #e2e8f0;
+      font-size: 9.5px;
+      line-height: 1.35;
+    }
+
+    /* Comparison Table */
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5px;
+      margin-top: 4px;
+    }
+
+    table.compare-table th, table.compare-table td {
+      border: 1px solid #cbd5e1;
+      padding: 4px 6px;
+      text-align: left;
+    }
+
+    table.compare-table th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    table.compare-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: 1.5px solid #cbd5e1;
+      padding-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      font-family: monospace;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 1: TITLE, MOTIVATION, OBJECTIVE & FEATURE 1 (ADAPTIVE MODULATION)-->
+  <!-- ===================================================================== -->
+  <div class="page">
+    <div>
+      <!-- 1. TITLE SECTION -->
+      <div class="header">
+        <div class="inst-header">
+          <div class="inst-name">Digital Communication Systems &amp; Link Adaptation</div>
+          <div class="course-badge">Undergraduate 6th Semester Project Showcase</div>
+        </div>
+
+        <div class="title-box">
+          <div>
+            <div class="project-title">ModuLab: Dynamic Adaptive Modulation &amp; Virtual Lab Platform</div>
+            <div class="project-subtitle">Interactive Link Adaptation, Waveform Synthesis &amp; Academic Report Generator</div>
+          </div>
+          <div class="meta-box">
+            <div><strong>Showcase:</strong> 6th Semester Fair</div>
+            <div><strong>Flagship Focus:</strong> Adaptive Modulation (AMC)</div>
+            <div><strong>Architecture:</strong> Web DSP + Python API</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. MOTIVATION SECTION -->
+      <h2 class="section-heading"><span class="num">1</span> Motivation</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Limitations of Fixed Hardware Kits</div>
+          <p>
+            In traditional communication laboratories, hardware experiment trainers operate on single, fixed carrier frequencies with static switches and discrete analog components. They cannot easily simulate dynamic channel fading, fluctuating noise conditions, or closed-loop Link Adaptation in real time. Component degradation and wiring faults also introduce uncalibrated parasitic noise.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-title">Need for an Integrated Virtual Platform</div>
+          <p>
+            Standard command-line simulation scripts are isolated from curriculum needs and official reporting. Students need an interactive environment where they can dynamically adjust carrier frequencies, customize bitstreams, observe live signal constellations, and instantly verify results against theoretical laws with automated official laboratory report generation.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3. OBJECTIVE SECTION -->
+      <h2 class="section-heading"><span class="num">2</span> Objectives</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Autonomous Closed-Loop Link Adaptation (Primary Goal)</div>
+          <p>
+            Implement an intelligent Adaptive Modulation &amp; Coding (AMC) system that continuously senses Channel State Information (SNR from 0 to 30 dB) and autonomously selects optimal modulation schemes (BPSK, QPSK, 16-QAM, 64-QAM) to maximize throughput while strictly obeying target Bit Error Rate (BER) bounds under realistic fading channels.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-title">Curriculum Virtualization &amp; Report Automation</div>
+          <p>
+            Virtualize 10 core digital communication laboratory experiments with customizable carrier frequencies ($f_c \in [2, 40]\text{ kHz}$) and 100% deterministic vector synthesis, coupled with automated real-time formula validation, mathematical deviation tracking, and official laboratory report generation.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4. FEATURES - PART 1: ADAPTIVE MODULATION -->
+      <h2 class="section-heading"><span class="num">3</span> Features: Flagship Adaptive Modulation &amp; Coding (AMC)</h2>
+      <p style="font-size: 10.5px; color: #334155; margin-bottom: 5px;">
+        The flagship feature of ModuLab models next-generation closed-loop link adaptation (3GPP 5G NR / Wi-Fi 6). It dynamically resolves the trade-off between spectral efficiency and bit error rate under real-time channel fading:
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">Instantaneous CSI Sensing</div>
+          <p>
+            Continuously monitors channel SNR (0 to 30 dB at 0.5 dB steps) and calculates predicted error probabilities across all candidate constellations in real time.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-title">Multi-Tier Reliability Policies</div>
+          <p>
+            Enforces strict QoS tiers:<br>
+            • <strong>Conservative (URLLC):</strong> BER &le; 10⁻⁴<br>
+            • <strong>Balanced (5G Cellular):</strong> BER &le; 10⁻³<br>
+            • <strong>Throughput (eMBB):</strong> BER &le; 10⁻²
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-title">Dynamic Constellation Handoff</div>
+          <p>
+            Autonomously switches schemes: <strong>BPSK (1 bps/Hz) &rarr; QPSK (2 bps/Hz) &rarr; 16-QAM (4 bps/Hz) &rarr; 64-QAM (6 bps/Hz)</strong> with hysteresis to prevent ping-ponging.
+          </p>
+        </div>
+      </div>
+
+      <!-- CQI Mapping Reference Table -->
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Channel SNR Range</th>
+            <th>Recommended Modulation</th>
+            <th>Spectral Efficiency</th>
+            <th>3GPP CQI Index</th>
+            <th>Target Operational Scenario</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="snr-tag">0 dB to 6 dB</td>
+            <td><strong>BPSK / QPSK</strong></td>
+            <td>1 – 2 bps/Hz</td>
+            <td>CQI 1 – 3 (Robust)</td>
+            <td>Deep multipath fade / Cell-edge fallback</td>
+          </tr>
+          <tr>
+            <td class="snr-tag">7 dB to 11 dB</td>
+            <td><strong>QPSK</strong></td>
+            <td>2 bps/Hz</td>
+            <td>CQI 4 – 6 (Medium)</td>
+            <td>Standard urban mobile environment</td>
+          </tr>
+          <tr>
+            <td class="snr-tag">12 dB to 17 dB</td>
+            <td><strong>16-QAM</strong></td>
+            <td>4 bps/Hz</td>
+            <td>CQI 7 – 9 (High Data)</td>
+            <td>Good cellular signal reception</td>
+          </tr>
+          <tr>
+            <td class="snr-tag">18 dB to 30 dB</td>
+            <td><strong>64-QAM</strong></td>
+            <td>6 bps/Hz</td>
+            <td>CQI 10 – 15 (Peak)</td>
+            <td>Line-of-Sight (LOS) peak throughput</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Customization Feature Banner -->
+      <div class="highlight-banner">
+        <strong>Signal &amp; Carrier Customization:</strong>
+        Supports selectable bitstream depths of <strong>1,000</strong>, <strong>10,000</strong>, and <strong>1,000,000 bits (1M)</strong>, customizable binary sequences (1010 Clock, PRBS, Square Pulse), and carrier frequency controls ($f_c$ from 2 kHz to 40 kHz) with dual constellation and passband waveform rendering.
+      </div>
+    </div>
+
+    <!-- Page 1 Footer -->
+    <div class="page-footer">
+      <span>ModuLab · Digital Communication System</span>
+      <span>Page 1 of 2</span>
+      <span>Project Showcase Edition</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 2: FEATURES (VIRTUAL LIBRARY, VERIFICATION, DEMO GUIDE & ARCH)  -->
+  <!-- ===================================================================== -->
+  <div class="page">
+    <div>
+      <!-- Page 2 Header -->
+      <div class="header">
+        <div class="inst-header">
+          <div class="inst-name">ModuLab: Features (Continued) &amp; Demonstration Guide</div>
+          <div class="course-badge">Digital Communication Laboratory Platform · Page 2</div>
+        </div>
+      </div>
+
+      <!-- FEATURES - PART 2: DIGITAL COMMUNICATION VIRTUAL LIBRARY -->
+      <h2 class="section-heading"><span class="num">4</span> Digital Communication Virtual Library</h2>
+      <p style="font-size: 10.5px; color: #334155; margin-bottom: 5px;">
+        As a comprehensive educational resource, ModuLab includes a virtual laboratory library of 10 digital communication experiment stations:
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Stations 01 to 05: Keying &amp; Pulse Modulation</div>
+          <ul style="font-size: 9.5px; line-height: 1.45; padding-left: 14px; color: #334155;">
+            <li><strong>Exp 01: Amplitude Shift Keying (ASK):</strong> Binary on-off keying with adjustable carrier frequency ($f_c$), bit duration, and slicer threshold.</li>
+            <li><strong>Exp 02: Frequency Shift Keying (FSK):</strong> Mark ($f_1$) and Space ($f_0$) coherent orthogonal detection with matched filtering.</li>
+            <li><strong>Exp 03: Line Coding:</strong> Unipolar NRZ, Polar NRZ, and Manchester self-synchronizing clock recovery and spectral comparisons.</li>
+            <li><strong>Exp 04: Pulse Amplitude Modulation (PAM):</strong> Natural and Flat-top sampling with Nyquist rate validation ($f_s \ge 2f_m$).</li>
+            <li><strong>Exp 05: Pulse Width Modulation (PWM):</strong> Comparator-based duty-cycle modulation proportional to modulating amplitude.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Stations 06 to 10: Digital Encoding &amp; Error Control</div>
+          <ul style="font-size: 9.5px; line-height: 1.45; padding-left: 14px; color: #334155;">
+            <li><strong>Exp 06: Pulse Position Modulation (PPM):</strong> Pulse shift displacement proportional to instantaneous amplitude, monostable pulse.</li>
+            <li><strong>Exp 07: Pulse Code Modulation (PCM):</strong> 8-bit uniform quantizer ($2^8 = 256$ levels), binary encoding, DAC staircase, and LPF reconstruction.</li>
+            <li><strong>Exp 08: Delta Modulation (DM):</strong> 1-bit tracking, slope overload distortion, and granular noise study with adaptive step sizing.</li>
+            <li><strong>Exp 09: GMSK Modulation:</strong> Pre-modulation Gaussian low-pass filter ($BT = 0.3$) and MSK spectral shaping for cellular systems.</li>
+            <li><strong>Exp 10: BCH Channel Coding:</strong> (15,7) cyclic block code, error injection, syndrome calculation, and 2-bit error correction.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- FEATURES - PART 3: VERIFICATION & OFFICIAL REPORT -->
+      <h2 class="section-heading"><span class="num">5</span> Features: Real-Time Verification &amp; Official Lab Report</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Theoretical vs Experimental Verification</div>
+          <p>
+            For each experiment, the system mathematically cross-checks simulation points against textbook formulations (Nyquist sampling theorem, PCM SQNR equation $6.02N + 1.76\text{ dB}$, Bessel bandwidth, and parity checks). It displays the exact percentage deviation (<strong>0.00% exact match</strong>) to ensure laboratory rigor.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-title">Customizable Single Official Lab Report</div>
+          <p>
+            Generates a single official laboratory report matching institutional requirements. Students can enter their <strong>Student Name, Roll Number, and Teacher Name</strong>. The report automatically embeds live oscilloscope traces, formula checks, and evaluation marks/signature boxes for grading.
+          </p>
+        </div>
+      </div>
+
+      <!-- FEATURES - PART 4: LIVE LAPTOP DEMO GUIDE -->
+      <div class="laptop-strip">
+        <div class="laptop-title">Interactive Laptop Demonstration Guide (Try It at Our Booth)</div>
+        <div class="laptop-grid">
+          <div class="laptop-card">
+            <div class="step-tag">1. Channel Walk</div>
+            <p>Open <strong>Adaptive Modulation</strong>, click "Start Dynamic Walk", and observe the engine autonomously reconfigure constellations under fading.</p>
+          </div>
+          <div class="laptop-card">
+            <div class="step-tag">2. 1M Bits &amp; Carrier</div>
+            <p>Select <strong>1,000,000 bits</strong>, adjust the carrier frequency slider ($f_c$), and observe the constellation cloud and RF passband waveform.</p>
+          </div>
+          <div class="laptop-card">
+            <div class="step-tag">3. Virtual Station</div>
+            <p>Launch any experiment (e.g. PCM, ASK, FSK), adjust sampling or carrier parameters, and verify the reconstructed waveform.</p>
+          </div>
+          <div class="laptop-card">
+            <div class="step-tag">4. Official Report</div>
+            <p>Click "View Report", customize student and teacher names, and click Print/Save PDF to see the live generated document.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURES - PART 5: SYSTEM COMPARISON & ARCHITECTURE -->
+      <h2 class="section-heading"><span class="num">6</span> Features: Comparative Evaluation &amp; Software Architecture</h2>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Platform Metric</th>
+            <th>Traditional Hardware Kits</th>
+            <th>Offline Scripting (e.g. MATLAB)</th>
+            <th>ModuLab Virtual Platform</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Carrier Flexibility</strong></td>
+            <td>Fixed single frequency oscillator</td>
+            <td>Requires manual code re-execution</td>
+            <td><strong style="color: #c2410c;">Dynamic Slider ($2\text{ to }40\text{ kHz}$)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Adaptive Modulation</strong></td>
+            <td>Not feasible on standard trainer kits</td>
+            <td>Batch post-processing scripts</td>
+            <td><strong style="color: #c2410c;">Autonomous Real-Time Closed-Loop AMC</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Hardware Cost / Setup</strong></td>
+            <td>Expensive, prone to wiring faults</td>
+            <td>Requires expensive site licenses</td>
+            <td><strong style="color: #c2410c;">Zero Hardware Cost · Pure Web Browser</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Lab Report Generation</strong></td>
+            <td>Manual paper drawings &amp; calculation</td>
+            <td>Disconnected from simulation data</td>
+            <td><strong style="color: #c2410c;">Single Real-Time Report with Signatures</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2" style="margin-top: 5px;">
+        <div class="card" style="padding: 6px 10px;">
+          <div class="card-title">Software Implementation</div>
+          <p>
+            React 18, TypeScript, Vite, Tailwind CSS with HTML5 Canvas vector DSP (60 FPS, 0ms delay). Python FastAPI backend with SQLite database and Argon2 encryption.
+          </p>
+        </div>
+        <div class="card" style="padding: 6px 10px;">
+          <div class="card-title">Role-Based Access Control</div>
+          <p>
+            • <strong>Student:</strong> Adaptive Modulation, Modulation Lab, 10 Virtual Lab experiments, quizzes, reports.<br>
+            • <strong>Administrator:</strong> System maintenance, user management, and server health telemetry.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page 2 Footer -->
+    <div class="page-footer">
+      <span>ModuLab · Digital Communication System</span>
+      <span>Page 2 of 2</span>
+      <span>Project Showcase Edition</span>
+    </div>
+  </div>
+
+</body>
+</html>

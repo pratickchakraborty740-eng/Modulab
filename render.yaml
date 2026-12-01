@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: modulab
+    runtime: python
+    plan: free
+    buildCommand: |
+      cd frontend && npm install && npm run build
+      cd ../backend && pip install -r requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: MODULAB_ENV
+        value: production
+      - key: MODULAB_JWT_SECRET
+        generateValue: true
+      - key: MODULAB_COOKIE_SECURE
+        value: "true"
+      - key: MODULAB_COOKIE_SAMESITE
+        value: lax
+      - key: MODULAB_DB
+        value: ./modulab.sqlite3
